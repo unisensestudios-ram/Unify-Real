@@ -1,0 +1,11 @@
+{
+  "name": "UNISENSE",
+  "description": "UNISENSE accessible everyday communicator featuring Accessibility Tracker, interactive Voice AI conversational companion, Indian Sign Language studio, live speech-to-text captions, and dyslexia-friendly Easy Reader.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

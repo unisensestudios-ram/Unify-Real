@@ -1,0 +1,451 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Google Fonts Import for Plus Jakarta Sans, Lexend, Atkinson Hyperlegible, Comic Neue, JetBrains Mono */
+@import url('https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Comic+Neue:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Lexend:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Real OpenDyslexic Typeface Embed from High-Availability Font CDN */
+@font-face {
+  font-family: "OpenDyslexic";
+  src: local("OpenDyslexic"),
+       url("https://fonts.cdnfonts.com/s/19808/OpenDyslexic-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: local("OpenDyslexic-Bold"),
+       url("https://fonts.cdnfonts.com/s/19808/OpenDyslexic-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: local("OpenDyslexic-Italic"),
+       url("https://fonts.cdnfonts.com/s/19808/OpenDyslexic-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: local("OpenDyslexic-BoldItalic"),
+       url("https://fonts.cdnfonts.com/s/19808/OpenDyslexic-BoldItalic.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open-Dyslexic";
+  src: local("Open-Dyslexic"), local("OpenDyslexic"),
+       url("https://fonts.cdnfonts.com/s/19808/OpenDyslexic-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
+   UNISENSE Unified Design Tokens (Soft Mint + Muted Teal)
+   ========================================================= */
+:root {
+  --app-font-family: "Plus Jakarta Sans", "Lexend", sans-serif;
+  --app-dyslexia-font: "OpenDyslexic", "Open-Dyslexic", "Comic Neue", "Atkinson Hyperlegible", sans-serif;
+
+  /* Soft Mint + Muted Teal Theme (Default) */
+  --bg-canvas: #EDF4F1;
+  --bg-sidebar: #E6F0EC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #DCEBE5;
+  --bg-input: #F7FBF9;
+  --border-subtle: #D3E3DD;
+  --border-strong: #BBDCCE;
+  --text-primary: #19343A;
+  --text-secondary: #53676A;
+  --text-muted: #53676A;
+
+  /* Muted Teal Brand Accent */
+  --accent: #397B70;
+  --accent-hover: #2F685F;
+  --accent-fg: #FFFFFF;
+  --accent-text: #245F56;
+  --accent-highlight: #245F56;
+  --accent-soft: #BBDCCE;
+  --accent-muted: #DCEBE5;
+  --accent-surface: #DCEBE5;
+  --accent-border: #BBDCCE;
+
+  /* Semantic Status */
+  --success: #2F685F;
+  --success-surface: #DCEBE5;
+  --success-border: #BBDCCE;
+  --success-text: #19343A;
+
+  --danger: #C83D3D;
+  --danger-hover: #AD3131;
+  --danger-surface: #FDF2F2;
+  --danger-border: #F2B8B8;
+  --danger-text: #A52A2A;
+
+  --warning-surface: #FEF9EC;
+  --warning-border: #E9CF8B;
+  --warning-text: #7A530B;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* Calm Deep Forest-Teal Dark Palette (Optional Toggle) */
+  --bg-canvas: #0E1917;
+  --bg-sidebar: #13221F;
+  --bg-card: #182B27;
+  --bg-subtle: #1E3631;
+  --bg-input: #111F1C;
+  --border-subtle: #2A4741;
+  --border-strong: #3A5F57;
+  --text-primary: #F2F8F6;
+  --text-secondary: #B9CEC8;
+  --text-muted: #93AFA8;
+
+  /* Muted Teal Accent */
+  --accent: #397B70;
+  --accent-hover: #469083;
+  --accent-fg: #FFFFFF;
+  --accent-text: #7EC7BA;
+  --accent-highlight: #7EC7BA;
+  --accent-soft: #28524A;
+  --accent-muted: rgba(57, 123, 112, 0.22);
+  --accent-surface: rgba(57, 123, 112, 0.22);
+  --accent-border: rgba(126, 199, 186, 0.42);
+
+  /* Semantic Status */
+  --success: #397B70;
+  --success-surface: rgba(57, 123, 112, 0.2);
+  --success-border: rgba(126, 199, 186, 0.42);
+  --success-text: #8AD4C7;
+
+  --danger: #C83D3D;
+  --danger-hover: #B03232;
+  --danger-surface: rgba(200, 61, 61, 0.18);
+  --danger-border: rgba(235, 110, 110, 0.45);
+  --danger-text: #F9B4B4;
+
+  --warning-surface: rgba(217, 148, 36, 0.16);
+  --warning-border: rgba(234, 179, 80, 0.4);
+  --warning-text: #F6D28B;
+}
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+body {
+  font-family: var(--app-font-family, "Plus Jakarta Sans", "Lexend", sans-serif);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-highlight);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Balanced headlines */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Subtle custom scrollbars for dark panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Font Classes - Applied comprehensively across document hierarchy */
+html.font-opendyslexic,
+html.font-opendyslexic body,
+html.font-opendyslexic h1,
+html.font-opendyslexic h2,
+html.font-opendyslexic h3,
+html.font-opendyslexic h4,
+html.font-opendyslexic p,
+html.font-opendyslexic span,
+html.font-opendyslexic div,
+html.font-opendyslexic button,
+html.font-opendyslexic input,
+html.font-opendyslexic textarea,
+html.font-opendyslexic select,
+body.font-opendyslexic,
+body.font-opendyslexic *:not(.lucide),
+.font-opendyslexic,
+.font-opendyslexic *:not(.lucide) {
+  font-family: "OpenDyslexic", "Open-Dyslexic", "Comic Neue", "Atkinson Hyperlegible", sans-serif !important;
+}
+
+html.font-atkinson,
+html.font-atkinson body,
+html.font-atkinson h1,
+html.font-atkinson h2,
+html.font-atkinson h3,
+html.font-atkinson h4,
+html.font-atkinson p,
+html.font-atkinson span,
+html.font-atkinson div,
+html.font-atkinson button,
+html.font-atkinson input,
+html.font-atkinson textarea,
+html.font-atkinson select,
+body.font-atkinson,
+body.font-atkinson *:not(.lucide),
+.font-atkinson,
+.font-atkinson *:not(.lucide) {
+  font-family: "Atkinson Hyperlegible", "Lexend", sans-serif !important;
+}
+
+html.font-lexend,
+html.font-lexend body,
+html.font-lexend *:not(.lucide),
+body.font-lexend,
+body.font-lexend *:not(.lucide),
+.font-lexend,
+.font-lexend *:not(.lucide) {
+  font-family: "Lexend", sans-serif !important;
+}
+
+html.font-comic-neue,
+html.font-comic-neue body,
+html.font-comic-neue h1,
+html.font-comic-neue h2,
+html.font-comic-neue h3,
+html.font-comic-neue h4,
+html.font-comic-neue p,
+html.font-comic-neue span,
+html.font-comic-neue div,
+html.font-comic-neue button,
+html.font-comic-neue input,
+html.font-comic-neue textarea,
+html.font-comic-neue select,
+body.font-comic-neue,
+body.font-comic-neue *:not(.lucide),
+.font-comic-neue,
+.font-comic-neue *:not(.lucide) {
+  font-family: "Comic Neue", cursive, sans-serif !important;
+}
+
+/* Dyslexia Mode Rules - Specialized letter & word spacing for reading text */
+.dyslexic-mode p,
+.dyslexic-mode article,
+.dyslexic-mode .readable-content,
+.dyslexic-mode .transcript-text,
+.dyslexic-mode .dyslexia-reading-chunk {
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.08em !important;
+  line-height: 1.8 !important;
+}
+
+.dyslexic-mode h1,
+.dyslexic-mode h2,
+.dyslexic-mode h3,
+.dyslexic-mode h4 {
+  letter-spacing: 0.02em !important;
+  line-height: 1.35 !important;
+}
+
+.dyslexic-mode button,
+.dyslexic-mode select,
+.dyslexic-mode input {
+  line-height: 1.25 !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Line Spacing Classes */
+.line-spacing-relaxed p,
+.line-spacing-relaxed article,
+.line-spacing-relaxed .readable-content {
+  line-height: 1.75 !important;
+  letter-spacing: 0.03em !important;
+}
+
+.line-spacing-loose p,
+.line-spacing-loose article,
+.line-spacing-loose .readable-content {
+  line-height: 2.0 !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+}
+
+/* High Contrast AAA Mode */
+html.dark.high-contrast-mode {
+  --bg-canvas: #040908;
+  --bg-sidebar: #07100E;
+  --bg-card: #0B1714;
+  --bg-subtle: #11231F;
+  --bg-input: #081210;
+  --border-subtle: #7EC7BA;
+  --border-strong: #BBDCCE;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E4F0EC;
+  --text-muted: #CBE0DA;
+}
+
+html:not(.dark).high-contrast-mode {
+  --bg-canvas: #EDF4F1;
+  --bg-sidebar: #E6F0EC;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #DCEBE5;
+  --bg-input: #FFFFFF;
+  --border-subtle: #19343A;
+  --border-strong: #19343A;
+  --text-primary: #0F2327;
+  --text-secondary: #19343A;
+  --text-muted: #245F56;
+}
+
+.high-contrast-mode button:focus-visible,
+.high-contrast-mode a:focus-visible,
+.high-contrast-mode input:focus-visible {
+  outline: 3px solid var(--accent-highlight) !important;
+}
+
+/* Mobile Touch Target Standards (WCAG 2.2 Level AAA minimum 44px) */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Motor Impairment Extra Large Touch Targets (56px minimum) */
+.motor-mode .touch-target {
+  min-height: 56px !important;
+  min-width: 56px !important;
+  padding-left: 1.25rem !important;
+  padding-right: 1.25rem !important;
+}
+
+/* Screen reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Safe-area bottom padding utility */
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0.5rem));
+}
+
+/* Reduce Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  .motion-safe-only {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.reduce-motion .motion-safe-only {
+  animation: none !important;
+  transition: none !important;
+}
+
+.reduce-motion,
+.reduce-motion * {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Reading Tint Overlays for Dyslexia & Visual Comfort */
+.tint-overlay-yellow {
+  background-color: rgba(254, 240, 138, 0.14) !important;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tint-overlay-peach {
+  background-color: rgba(254, 215, 170, 0.14) !important;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tint-overlay-mint {
+  background-color: rgba(187, 247, 208, 0.12) !important;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tint-overlay-blue {
+  background-color: rgba(186, 230, 253, 0.12) !important;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.tint-overlay-rose {
+  background-color: rgba(254, 205, 211, 0.12) !important;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+html:not(.dark) .tint-overlay-yellow,
+html:not(.dark) .tint-overlay-peach,
+html:not(.dark) .tint-overlay-mint,
+html:not(.dark) .tint-overlay-blue,
+html:not(.dark) .tint-overlay-rose {
+  mix-blend-mode: multiply;
+}
+
+/* Visual Flash Alert Animation (For Deaf & Hard of Hearing Mode) */
+@keyframes visualAlertPulse {
+  0% {
+    box-shadow: inset 0 0 0 0px #397B70;
+  }
+  50% {
+    box-shadow: inset 0 0 0 10px #397B70, 0 0 28px rgba(57, 123, 112, 0.35);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0px #397B70;
+  }
+}
+
+.visual-alert-active {
+  animation: visualAlertPulse 0.8s ease-in-out;
+}
